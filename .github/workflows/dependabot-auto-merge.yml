@@ -1,0 +1,24 @@
+name: Dependabot auto-merge
+
+# Dependabot PRs are the only ones that land without a human. This job
+# just arms auto-merge; the "main: PRs with passing tests" ruleset still
+# requires the `test` check, so GitHub waits for CI before merging.
+on: pull_request
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  auto-merge:
+    # Dependabot only, and only branches that live in this repo (never a fork).
+    if: >-
+      github.actor == 'dependabot[bot]' &&
+      github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    steps:
+      - name: Arm auto-merge
+        run: gh pr merge --auto --merge "$PR_URL"
+        env:
+          PR_URL: ${{ github.event.pull_request.html_url }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
