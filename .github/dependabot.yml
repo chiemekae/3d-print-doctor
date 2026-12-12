@@ -1,0 +1,15 @@
+version: 2
+updates:
+  # This repo ships a skill, not a package: the Python scripts under
+  # skills/ import only the standard library, and there is no manifest
+  # (no pyproject.toml, requirements.txt, or package.json) for Dependabot
+  # to scan. The only versioned references are the actions in
+  # .github/workflows/tests.yml, so watch those and nothing else.
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    commit-message:
+      prefix: "ci"
+    labels:
+      - "dependencies"
